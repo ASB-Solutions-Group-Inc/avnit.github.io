@@ -1,0 +1,901 @@
+/* ==========================================================================
+   HeroUI-inspired theme for Beautiful Jekyll
+   --------------------------------------------------------------------------
+   Design tokens are copied from HeroUI v3's default theme
+   (@heroui/styles 3.2.8, dist/themes/default/variables.css). The component
+   look (Navbar + Tabs, Card, Chip, Button, Link, Field) is a hand-written port
+   of HeroUI's component CSS, because that CSS uses Tailwind v4 `@apply` and
+   would need a build step. This file is plain CSS so GitHub Pages can serve it
+   as is. Dark mode follows prefers-color-scheme and swaps the tokens.
+
+   Loaded via `site-css` in _config.yml, after the Beautiful Jekyll base CSS.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ---------- Tokens (HeroUI default theme, light) ---------- */
+
+:root {
+  color-scheme: light;
+
+  /* primitives */
+  --white: oklch(100% 0 0);
+  --snow: oklch(0.9911 0 0);
+  --eclipse: oklch(0.2103 0.0059 285.89);
+
+  /* radius scale: everything derives from --radius, as in HeroUI */
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) * 0.5);   /* 4px  */
+  --radius-md: calc(var(--radius) * 0.75);  /* 6px  */
+  --radius-lg: var(--radius);               /* 8px  */
+  --radius-xl: calc(var(--radius) * 1.5);   /* 12px */
+  --radius-2xl: calc(var(--radius) * 2);    /* 16px */
+  --radius-3xl: calc(var(--radius) * 3);    /* 24px */
+  --radius-pill: 9999px;
+  --field-radius: calc(var(--radius) * 1.5);
+
+  /* colours */
+  --accent: oklch(0.6204 0.195 253.83);
+  --accent-foreground: var(--snow);
+  --success: oklch(0.7329 0.1935 150.81);
+  --warning: oklch(0.7819 0.1585 72.33);
+  --danger: oklch(0.6532 0.2328 25.74);
+
+  --background: oklch(0.9702 0 0);
+  --foreground: var(--eclipse);
+  --surface: var(--white);
+  --surface-secondary: oklch(0.9524 0.0013 286.37);
+  --surface-tertiary: oklch(0.9373 0.0013 286.37);
+  --overlay: var(--white);
+  --muted: oklch(0.5517 0.0138 285.94);
+  --default: oklch(94% 0.001 286.375);
+  --default-foreground: var(--eclipse);
+  --segment: var(--white);
+  --segment-foreground: var(--eclipse);
+  --border: oklch(90% 0.004 286.32);
+  --separator: oklch(92% 0.004 286.32);
+  --field-background: var(--white);
+  --focus: var(--accent);
+
+  /* calculated colours (same formulas as HeroUI) */
+  --surface-hover: color-mix(in oklab, var(--surface) 92%, var(--foreground) 8%);
+  --default-hover: color-mix(in oklab, var(--default) 96%, var(--default-foreground) 4%);
+  --accent-hover: color-mix(in oklab, var(--accent) 90%, var(--accent-foreground) 10%);
+  --accent-soft: color-mix(in oklab, var(--accent) 15%, transparent);
+  --accent-soft-hover: color-mix(in oklab, var(--accent) 20%, transparent);
+  --accent-soft-foreground: color-mix(in oklab, var(--accent) 70%, var(--foreground) 30%);
+  --success-soft: color-mix(in oklab, var(--success) 15%, transparent);
+  --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 60%);
+  --warning-soft: color-mix(in oklab, var(--warning) 15%, transparent);
+  --warning-soft-foreground: color-mix(in oklab, var(--warning) 80%, var(--foreground) 70%);
+  --danger-soft: color-mix(in oklab, var(--danger) 15%, transparent);
+  --danger-soft-foreground: color-mix(in oklab, var(--danger) 70%, var(--foreground) 40%);
+
+  /* shadows */
+  --surface-shadow:
+    0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.06),
+    0 0 1px 0 rgba(0, 0, 0, 0.06);
+  --overlay-shadow:
+    0 2px 8px 0 rgba(0, 0, 0, 0.06), 0 -6px 12px 0 rgba(0, 0, 0, 0.03),
+    0 14px 28px 0 rgba(0, 0, 0, 0.08);
+  --field-shadow: var(--surface-shadow);
+  --card-border: transparent;
+
+  /* motion */
+  --ease-smooth: ease;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+  /* typography */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* hand the tokens to Beautiful Jekyll's own variables */
+  --body-font: var(--font-sans);
+  --header-font: var(--font-sans);
+  --page-col: var(--background);
+  --text-col: var(--foreground);
+  --link-col: var(--accent-soft-foreground);
+  --hover-col: var(--foreground);
+  --mid-col: var(--muted);
+}
+
+/* ---------- Tokens (HeroUI default theme, dark) ---------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: oklch(12% 0.005 285.823);
+    --foreground: var(--snow);
+    --surface: oklch(0.2103 0.0059 285.89);
+    --surface-secondary: oklch(0.257 0.0037 286.14);
+    --surface-tertiary: oklch(0.2721 0.0024 247.91);
+    --overlay: oklch(0.2103 0.0059 285.89);
+    --muted: oklch(70.5% 0.015 286.067);
+    --default: oklch(27.4% 0.006 286.033);
+    --default-foreground: var(--snow);
+    --segment: oklch(0.3964 0.01 285.93);
+    --segment-foreground: var(--foreground);
+    --border: oklch(28% 0.006 286.033);
+    --separator: oklch(25% 0.006 286.033);
+    --field-background: oklch(0.2103 0.0059 285.89);
+    --warning: oklch(0.8203 0.1388 76.34);
+    --danger: oklch(0.594 0.1967 24.63);
+
+    --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
+    --accent-soft-hover: color-mix(in oklab, var(--accent) 16%, transparent);
+    --accent-soft-foreground: color-mix(in oklab, var(--accent) 80%, var(--foreground) 30%);
+    --success-soft-foreground: color-mix(in oklab, var(--success) 80%, var(--foreground) 30%);
+    --warning-soft-foreground: color-mix(in oklab, var(--warning) 80%, var(--foreground) 30%);
+    --danger-soft-foreground: color-mix(in oklab, var(--danger) 80%, var(--foreground) 30%);
+
+    --surface-shadow: 0 0 0 0 transparent;
+    --overlay-shadow: 0 0 1px 0 rgba(255, 255, 255, 0.3) inset;
+    --field-shadow: 0 0 0 0 transparent;
+    /* no shadows in dark mode, so cards get a hairline instead */
+    --card-border: var(--border);
+  }
+}
+
+/* ---------- Base ---------- */
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* old theme's speckle layer, in case custom-styles.css is still loaded */
+body::before { content: none !important; }
+
+h1, h2, h3, h4, h5, h6,
+.post-title, .post-subtitle, .page-heading, .post-heading {
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+p { line-height: 1.7; }
+
+a { color: var(--accent-soft-foreground); text-decoration: none; transition: color 100ms var(--ease-smooth); }
+a:hover, a:focus { color: var(--foreground); text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+::selection { background: var(--accent-soft-hover); color: var(--foreground); }
+
+hr { border-color: var(--separator); }
+
+.text-muted { color: var(--muted) !important; }
+
+/* ---------- Navbar (HeroUI Navbar + Tabs) ---------- */
+
+.navbar-custom {
+  background: color-mix(in oklab, var(--background) 72%, transparent) !important;
+  -webkit-backdrop-filter: saturate(150%) blur(16px);
+  backdrop-filter: saturate(150%) blur(16px);
+  border-bottom: 1px solid var(--separator);
+  box-shadow: none;
+  font-family: var(--font-sans);
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .navbar-brand:hover {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  color: var(--foreground) !important;
+}
+
+/* base theme sets uppercase + tracking on nav items */
+.navbar-custom .navbar-nav .nav-item {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.875rem;
+}
+
+.navbar-custom .navbar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted) !important;
+  padding: 0.375rem 1rem;
+  border-radius: var(--radius-3xl);
+  background: transparent;
+  transition:
+    color 150ms var(--ease-smooth),
+    background-color 150ms var(--ease-smooth),
+    box-shadow 150ms var(--ease-out);
+}
+
+.navbar-custom .navbar-nav .nav-link:hover,
+.navbar-custom .navbar-nav .nav-link:focus {
+  color: var(--foreground) !important;
+}
+
+/* selected tab: white "segment" with a surface shadow, as in HeroUI Tabs */
+.navbar-custom .navbar-nav .nav-item.active .nav-link,
+.navbar-custom .navbar-nav .nav-link[aria-current="page"] {
+  color: var(--segment-foreground) !important;
+  background: var(--segment);
+  box-shadow: var(--surface-shadow);
+  font-weight: 500;
+}
+
+.navbar-custom .navbar-toggler {
+  border: 0;
+  border-radius: var(--radius-xl);
+  padding: 0.375rem 0.5rem;
+  background: var(--default);
+}
+.navbar-custom .navbar-toggler:focus { outline: none; box-shadow: 0 0 0 2px var(--focus); }
+
+@media (prefers-color-scheme: dark) {
+  .navbar-custom .navbar-toggler-icon { filter: invert(1); }
+}
+
+/* desktop: links sit in a HeroUI Tabs list (grey track, pill tabs) */
+@media (min-width: 1200px) {
+  .navbar-custom .navbar-nav {
+    background: var(--default);
+    border-radius: calc(var(--radius) * 2.5);
+    padding: 0.25rem;
+    gap: 0.125rem;
+    align-items: center;
+  }
+  .navbar-custom .navbar-nav .nav-link { height: 2rem; padding: 0 1rem; }
+  .navbar-custom .navbar-nav .nav-link:hover { background: var(--default-hover); }
+  .navbar-custom .navbar-nav .nav-item.active .nav-link:hover,
+  .navbar-custom .navbar-nav .nav-link[aria-current="page"]:hover { background: var(--segment); }
+}
+
+/* mobile: collapsed menu becomes a floating overlay panel */
+@media (max-width: 1199.98px) {
+  .navbar-custom .navbar-collapse .navbar-nav {
+    margin-top: 0.75rem;
+    padding: 0.375rem;
+    background: var(--overlay);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--overlay-shadow);
+  }
+  .navbar-custom .navbar-nav .nav-link {
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-xl);
+  }
+  .navbar-custom .navbar-nav .nav-link:hover { background: var(--default); }
+  .navbar-custom .navbar-nav .nav-item.active .nav-link,
+  .navbar-custom .navbar-nav .nav-link[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--accent-soft-foreground) !important;
+    box-shadow: none;
+  }
+}
+
+/* dropdowns (HeroUI Dropdown / Listbox) */
+.navbar-custom .dropdown-menu {
+  background: var(--overlay);
+  border: 0;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--overlay-shadow);
+  padding: 0.375rem;
+}
+.navbar-custom .dropdown-item {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--foreground);
+  border-radius: var(--radius-xl);
+  padding: 0.5rem 0.75rem;
+  text-transform: none;
+}
+.navbar-custom .dropdown-item:hover,
+.navbar-custom .dropdown-item:focus { background: var(--default); color: var(--foreground); }
+
+/* avatar (HeroUI Avatar, bordered) */
+.navbar-custom .avatar-container .avatar-img-border {
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--accent-soft-hover), var(--overlay-shadow);
+}
+.navbar-custom .avatar-container .avatar-img { border: 0; box-shadow: none; }
+
+/* ---------- Page / post headers ---------- */
+
+.intro-header .page-heading h1,
+.intro-header .post-heading h1 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--foreground);
+}
+
+.intro-header .page-subheading,
+.intro-header .post-subheading {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.intro-header hr.small {
+  border: 0;
+  height: 4px;
+  width: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  opacity: 1;
+}
+
+.intro-header .post-heading .post-meta,
+.post-heading .post-meta {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ---------- Home feed: HeroUI Card grid ---------- */
+
+.container-md:has(.posts-list) { max-width: 1200px; }
+
+div[class*="col-"]:has(> .posts-list) {
+  flex: 0 0 100%;
+  max-width: 100%;
+  margin-left: 0;
+}
+
+.posts-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.posts-list .post-preview {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1.25rem 1.25rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--card-border) !important;
+  border-radius: min(32px, var(--radius-3xl));
+  box-shadow: var(--surface-shadow);
+  transition:
+    transform 250ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    background-color 150ms var(--ease-smooth);
+}
+
+@media (hover: hover) {
+  .posts-list .post-preview:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--overlay-shadow);
+  }
+}
+
+.posts-list .post-preview article { display: flex; flex-direction: column; gap: 0.25rem; height: 100%; }
+
+.posts-list .post-preview a { color: inherit; }
+
+.posts-list .post-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.25rem;
+  color: var(--foreground);
+  transition: color 100ms var(--ease-smooth);
+}
+
+.posts-list .post-preview a:hover .post-title { color: var(--accent-soft-foreground); }
+
+.posts-list .post-subtitle {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+/* date line sits above the title, small and muted */
+.posts-list .post-meta {
+  order: -1;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.posts-list .post-entry {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* HeroUI Link: accent, underline only on hover */
+.post-read-more {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent-soft-foreground) !important;
+  white-space: nowrap;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.post-read-more:hover { text-decoration: underline; }
+
+/* thumbnails become a HeroUI Card cover image at the top of the card */
+.posts-list .post-preview .post-image {
+  order: -2;
+  float: none;
+  width: auto;
+  height: auto;
+  margin: -0.5rem -0.5rem 0.75rem;
+  filter: none;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  background: var(--default);
+}
+.posts-list .post-preview .post-image-small { display: none !important; }
+.posts-list .post-preview .post-image-short,
+.posts-list .post-preview .post-image-normal { display: block; margin-top: -0.5rem; }
+.posts-list .post-preview .post-image a { display: block; }
+.posts-list .post-preview .post-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 250ms var(--ease-out);
+}
+@media (hover: hover) {
+  .posts-list .post-preview:hover .post-image img { transform: scale(1.02); }
+}
+
+/* ---------- Tags as HeroUI Chips ---------- */
+
+.blog-tags {
+  margin-top: auto;
+  padding-top: 0.875rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.blog-tags > span { display: none; }
+.blog-tags ul { display: flex !important; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0; }
+.blog-tags .list-inline-item { margin: 0; }
+
+.blog-tags a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: var(--default-foreground) !important;
+  background: var(--default);
+  border: 0;
+  border-radius: var(--radius-2xl);
+  text-decoration: none;
+  transition: background-color 150ms var(--ease-smooth), color 150ms var(--ease-smooth);
+}
+
+.blog-tags a:hover,
+.blog-tags a:focus {
+  background: var(--accent-soft);
+  color: var(--accent-soft-foreground) !important;
+  text-decoration: none;
+}
+
+/* ---------- Buttons (HeroUI Button) ---------- */
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: normal;
+  text-transform: none;
+  border: 0;
+  border-radius: var(--radius-3xl);
+  padding: 0.5rem 1rem;
+  transition:
+    transform 250ms var(--ease-out),
+    background-color 100ms var(--ease-out),
+    box-shadow 100ms var(--ease-out);
+}
+.btn:active { transform: scale(0.97); }
+.btn:focus, .btn.focus { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--focus); }
+
+.btn-primary,
+.btn-primary:not(:disabled):not(.disabled):active {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.btn-primary:hover, .btn-primary:focus { background: var(--accent-hover); color: var(--accent-foreground); }
+
+.btn-secondary,
+.btn-outline-primary {
+  background: var(--default);
+  color: var(--accent-soft-foreground);
+}
+.btn-secondary:hover,
+.btn-outline-primary:hover { background: var(--default-hover); color: var(--accent-soft-foreground); }
+
+/* tag index / course index buttons → HeroUI secondary buttons */
+.tag-btn,
+.tag-btn.btn-primary,
+.tag-btn.btn-primary:not(:disabled):not(.disabled):active {
+  margin: 0 0.375rem 0.5rem 0;
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: var(--surface-shadow);
+  border: 1px solid var(--card-border);
+}
+.tag-btn:hover, .tag-btn.btn-primary:hover, .tag-btn:focus {
+  background: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+}
+.tag-btn i { color: var(--muted); font-size: 0.75em; }
+.tag-btn:hover i { color: inherit; }
+
+/* pager → HeroUI outline buttons */
+.pagination .page-item .page-link,
+.pagination .page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  height: 2.5rem;
+  padding: 0 1.125rem;
+  color: var(--foreground);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl) !important;
+  box-shadow: var(--surface-shadow);
+  transition: transform 250ms var(--ease-out), background-color 100ms var(--ease-out);
+}
+.pagination .page-item .page-link:hover,
+.pagination .page-item .page-link:focus {
+  color: var(--foreground);
+  background: var(--default);
+  border-color: var(--border);
+}
+.pagination .page-item .page-link:active { transform: scale(0.97); }
+
+/* social share buttons: keep brand colours, HeroUI radius */
+.btn-social-icon { border-radius: var(--radius-xl) !important; }
+
+/* ---------- Post typography ---------- */
+
+article.blog-post {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--foreground);
+}
+
+article.blog-post h1, article.blog-post h2, article.blog-post h3,
+article.blog-post h4 { margin-top: 2.25rem; margin-bottom: 0.75rem; line-height: 1.3; }
+article.blog-post h1 { font-size: 1.875rem; font-weight: 700; }
+article.blog-post h2 { font-size: 1.5rem; }
+article.blog-post h3 { font-size: 1.25rem; }
+article.blog-post h4 { font-size: 1.0625rem; }
+
+article.blog-post a,
+.page-content a,
+main .row > div > p a {
+  color: var(--accent-soft-foreground);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent) 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+article.blog-post a:hover,
+main .row > div > p a:hover { text-decoration-color: currentColor; }
+
+article.blog-post img { border-radius: var(--radius-2xl); max-width: 100%; }
+
+article.blog-post blockquote {
+  margin: 1.5rem 0;
+  padding: 0.875rem 1.25rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-2xl) var(--radius-2xl) 0;
+  box-shadow: var(--surface-shadow);
+}
+article.blog-post blockquote p:last-child { margin-bottom: 0; }
+
+/* HeroUI Alert look for Beautiful Jekyll's note boxes */
+.box-note, .box-success, .box-warning, .box-error {
+  border: 0;
+  border-radius: var(--radius-2xl);
+  padding: 0.875rem 1.25rem;
+  color: var(--foreground);
+}
+.box-note { background: var(--accent-soft); }
+.box-success { background: var(--success-soft); }
+.box-warning { background: var(--warning-soft); }
+.box-error { background: var(--danger-soft); }
+
+/* ---------- Code (HeroUI Code / Snippet) ---------- */
+
+code, kbd, pre, samp, .highlight {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+:not(pre) > code {
+  font-size: 0.85em;
+  background: var(--default);
+  color: var(--foreground);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-md);
+  word-break: break-word;
+}
+
+pre, .highlight, .highlight pre, div.highlighter-rouge {
+  background: transparent;
+  border: 0;
+}
+
+div.highlight,
+figure.highlight,
+article.blog-post > pre,
+.blog-post pre:not(.highlight pre) {
+  background: var(--surface) !important;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--surface-shadow);
+  margin: 1.25rem 0;
+}
+
+pre {
+  padding: 1rem 1.25rem;
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+.highlight pre { border-radius: var(--radius-2xl); background: transparent !important; }
+pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+
+/* Rouge token colours mapped onto HeroUI status hues */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp { color: var(--muted); font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc, .highlight .kp,
+.highlight .ow, .highlight .nb, .highlight .bp { color: var(--accent-soft-foreground); font-weight: 500; }
+.highlight .kt, .highlight .nc, .highlight .nn { color: color-mix(in oklab, oklch(0.62 0.2 300) 80%, var(--foreground) 20%); font-weight: 500; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd,
+.highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .dl { color: var(--success-soft-foreground); }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il,
+.highlight .ss, .highlight .sr { color: var(--warning-soft-foreground); }
+.highlight .nf, .highlight .fm, .highlight .ne { color: var(--danger-soft-foreground); font-weight: 500; }
+.highlight .na, .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi, .highlight .no,
+.highlight .nt { color: var(--accent-soft-foreground); }
+.highlight .o, .highlight .p { color: var(--muted); font-weight: 400; }
+.highlight .err { color: var(--danger-soft-foreground); background: var(--danger-soft); }
+.highlight .gi { color: var(--success-soft-foreground); background: var(--success-soft); }
+.highlight .gd { color: var(--danger-soft-foreground); background: var(--danger-soft); }
+.highlight .w { color: var(--muted); }
+
+/* ---------- Tables (HeroUI Table) ---------- */
+
+article.blog-post table,
+main table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.25rem 0;
+  font-size: 0.9375rem;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--surface-shadow);
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+}
+main table th, main table td {
+  border: 0 !important;
+  border-bottom: 1px solid var(--separator) !important;
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+}
+main table tr:last-child td { border-bottom: 0 !important; }
+main table th {
+  background: var(--default);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: none;
+}
+main table tr:nth-child(even) { background: transparent; }
+
+/* ---------- Tag index & course index (HeroUI Listbox in a Card) ---------- */
+
+#full-tags-list { font-family: var(--font-sans); margin-top: 1.5rem; }
+
+#full-tags-list h2,
+#full-tags-list .linked-section {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 2rem 0 0.75rem;
+  padding-top: 0;
+  scroll-margin-top: 5.5rem;
+}
+#full-tags-list h2 i { color: var(--accent); font-size: 0.875em; }
+
+#full-tags-list .post-list {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-3xl);
+  box-shadow: var(--surface-shadow);
+  padding: 0.375rem;
+}
+
+#full-tags-list .tag-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-xl);
+  transition: background-color 150ms var(--ease-smooth);
+}
+#full-tags-list .tag-entry:hover { background: var(--default); }
+#full-tags-list .tag-entry + .tag-entry { box-shadow: 0 -1px 0 0 var(--separator); }
+#full-tags-list .tag-entry:hover,
+#full-tags-list .tag-entry:hover + .tag-entry { box-shadow: none; }
+
+#full-tags-list .tag-entry a {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+#full-tags-list .tag-entry a:hover { color: var(--accent-soft-foreground); }
+
+#full-tags-list .tag-entry .entry-date {
+  flex-shrink: 0;
+  font-style: normal;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+  #full-tags-list .tag-entry { flex-direction: column; gap: 0.125rem; }
+}
+
+/* ---------- Search overlay (HeroUI Input / Modal) ---------- */
+
+#beautifuljekyll-search-overlay {
+  background: color-mix(in oklab, var(--background) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-sans);
+}
+
+#nav-search-input {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  color: var(--foreground);
+  background: var(--field-background);
+  border: 0;
+  border-radius: var(--field-radius);
+  box-shadow: var(--field-shadow), 0 0 0 1px var(--border);
+  padding: 0.75rem 1rem;
+}
+#nav-search-input:focus { outline: none; box-shadow: var(--field-shadow), 0 0 0 2px var(--focus); }
+#nav-search-input::placeholder { color: var(--muted); }
+
+#nav-search-exit { color: var(--muted); }
+#nav-search-exit:hover { color: var(--foreground); }
+
+#search-results-container li a {
+  color: var(--foreground);
+  border-radius: var(--radius-xl);
+}
+#search-results-container li a:hover { color: var(--accent-soft-foreground); }
+
+/* ---------- Footer ---------- */
+
+footer {
+  background: var(--background) !important;
+  border-top: 1px solid var(--separator) !important;
+  font-family: var(--font-sans);
+}
+
+/* social links as HeroUI icon-only secondary buttons */
+footer .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+footer .footer-links .list-inline-item { margin: 0; }
+footer .footer-links a { color: var(--default); transition: transform 250ms var(--ease-out); }
+footer .footer-links a .fa-stack { width: 2.5rem; height: 2.5rem; line-height: 2.5rem; font-size: 1rem; }
+footer .footer-links a .fa-circle { color: var(--default); font-size: 2.5rem; line-height: 2.5rem; }
+footer .footer-links a .fa-inverse { color: var(--foreground); font-size: 1rem; line-height: 2.5rem; }
+footer .footer-links a:hover .fa-circle { color: var(--accent-soft-hover); }
+footer .footer-links a:hover .fa-inverse { color: var(--accent-soft-foreground); }
+footer .footer-links a:active { transform: scale(0.95); }
+
+footer p.copyright,
+footer .theme-by,
+footer p.text-muted {
+  color: var(--muted) !important;
+  font-size: 0.8125rem;
+  font-family: var(--font-sans);
+}
+footer p.copyright a, footer .theme-by a { color: var(--foreground); font-weight: 500; }
+footer p.copyright a:hover, footer .theme-by a:hover { color: var(--accent-soft-foreground); }
+
+/* ---------- Misc ---------- */
+
+.before-content, .after-content { font-family: var(--font-sans); }
+
+.linked-section { font-family: var(--font-sans); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--foreground) 15%, transparent);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--background);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 575.98px) {
+  .posts-list { grid-template-columns: 1fr; gap: 0.75rem; }
+  .posts-list .post-preview { padding: 1rem; border-radius: var(--radius-2xl); }
+  .intro-header .page-subheading, .intro-header .post-subheading { font-size: 1rem; }
+  article.blog-post { font-size: 1rem; }
+  pre { font-size: 0.75rem; }
+  .tag-btn { height: 2rem; padding: 0 0.75rem; font-size: 0.8125rem; }
+}
