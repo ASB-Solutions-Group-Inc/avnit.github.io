@@ -52,6 +52,15 @@ Front matter: `title`, `subtitle`, `gh-repo`, `gh-badge: [star, fork]`, `tags`
 
 Coursework posts explain the concepts and approach in prose. Don't paste solution code.
 
+## Styling
+
+All site styling lives in `assets/css/heroui-theme.css`, loaded through `site-css` in
+`_config.yml`. It's a plain-CSS port of the HeroUI v3 default theme (tokens from
+`@heroui/styles`) and must not need a build step. Change colours, radius and shadows
+through the CSS custom properties at the top of the file, not with one-off values. Dark
+mode is the `prefers-color-scheme: dark` block. The colour settings in `_config.yml`
+(`page-col`, `link-col`, …) are hex approximations of the same tokens for the base theme.
+
 ## Commands
 
 ```bash

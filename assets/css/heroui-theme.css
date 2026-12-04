@@ -156,9 +156,6 @@ body {
   font-feature-settings: "cv11", "ss01";
 }
 
-/* old theme's speckle layer, in case custom-styles.css is still loaded */
-body::before { content: none !important; }
-
 h1, h2, h3, h4, h5, h6,
 .post-title, .post-subtitle, .page-heading, .post-heading {
   font-family: var(--font-sans);

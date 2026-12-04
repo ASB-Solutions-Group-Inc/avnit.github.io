@@ -43,7 +43,7 @@ That's a deliberate security choice as much as a convenience: a static site has 
 
 The layout, navbar, tag system, search, and RSS feed come from [Beautiful Jekyll](https://beautifuljekyll.com/), a popular open-source Jekyll theme. Almost everything about it is driven by a single `_config.yml` file — site title, navigation links, social icons, colors, and pagination.
 
-On top of the theme sits one custom stylesheet, `assets/css/custom-styles.css`, which restyles the whole site into the dark look you're seeing: the gradient headings, the glassy fixed navbar, and the card grid on the home page. The theme loads it through the `site-css` config option, so the theme itself stays unmodified and easy to update.
+On top of the theme sits one custom stylesheet, `assets/css/heroui-theme.css`, which gives the site the look of the [HeroUI](https://heroui.com/) design system: HeroUI's colour, radius and shadow tokens, a navbar with pill-shaped tabs, the card grid on the home page, and tag chips. It also switches to a dark palette when your system is in dark mode. HeroUI ships Tailwind-based styles for React, so this is a hand-written plain-CSS port with no build step. The theme loads it through the `site-css` config option, so the theme itself stays unmodified and easy to update.
 
 ### 3. GitHub Pages — hosting and CI in one
 
