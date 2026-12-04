@@ -15,7 +15,7 @@ Avnit Bambah's personal blog. Beautiful Jekyll theme, published by GitHub Pages
 | `_data/content_sync.yml` | Sync settings: excluded repos, manual Medium-to-repo pairings |
 | `_data/github_repos.json` | Repo metadata written by the sync script (don't edit by hand) |
 | `scripts/sync_content.py` | GitHub + Medium sync |
-| `.github/workflows/sync-content.yml` | Runs the sync every other day (08:00 UTC) and on demand |
+| `.github/workflows/sync-content.yml` | Runs the sync daily (08:00 UTC) and on demand; pushes straight to `master` |
 | `.github/workflows/ci.yml` | Builds the site with Jekyll 3 and 4 on every push and PR |
 
 Navigation order is set in `_config.yml` → `navbar-links`:
