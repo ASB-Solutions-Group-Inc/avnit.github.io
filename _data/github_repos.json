@@ -257,7 +257,7 @@
     "fork": true,
     "language": "CSS",
     "name": "avnit.github.io",
-    "pushed": "2026-12-16",
+    "pushed": "2026-12-19",
     "section": "excluded",
     "stars": 0,
     "topics": [],
@@ -1357,6 +1357,18 @@
     "stars": 0,
     "topics": [],
     "url": "https://github.com/avnit/reactjsWebs"
+  },
+  "repo-security-guard": {
+    "created": "2026-12-20",
+    "description": null,
+    "fork": false,
+    "language": "Python",
+    "name": "repo-security-guard",
+    "pushed": "2026-12-20",
+    "section": "projects",
+    "stars": 0,
+    "topics": [],
+    "url": "https://github.com/avnit/repo-security-guard"
   },
   "salespage": {
     "created": "2012-11-11",
